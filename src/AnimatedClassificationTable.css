@@ -1,0 +1,114 @@
+:root {
+  --u1: 0.25rem;
+  --u2: 0.5rem;
+  --u4: 1rem;
+  --u6: 1.5rem;
+  --u8: 2rem;
+
+  --color-bg: #ffffff;
+  --color-bg-alt: #f5f5f7;
+  --color-text: #111827;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+}
+
+/* Page/container */
+
+.classifications-container {
+  padding: var(--u8);
+  background-color: var(--color-bg-alt);
+}
+
+/* Table */
+
+.classifications-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background-color: var(--color-bg);
+}
+
+.col-description {
+  width: 30rem;
+}
+
+.classifications-table thead {
+  color: var(--color-text-muted);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.classifications-table th,
+.classifications-table td {
+  padding: var(--u4) var(--u6);
+  text-align: left;
+}
+
+.classifications-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  color: black;
+}
+
+.classifications-table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+/* Cells */
+
+.description-cell {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.hts-cell {
+  text-align: center;
+}
+
+/* Status tags */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u2);
+  padding: var(--u1) var(--u4);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  max-height: var(--u8);
+}
+
+.tag--classified {
+  background-color: #ccf2e5;
+  color: #047857;
+}
+
+.tag--classifying {
+  background-color: #f3e8ff;
+  color: #7c3aed;
+}
+
+.tag--checking {
+  background-color: #fef3c6;
+  color: #b45309;
+}
+
+/* Spinner */
+
+.spinner {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
