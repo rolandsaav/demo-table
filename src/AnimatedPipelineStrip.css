@@ -1,0 +1,131 @@
+/* Container matches table container */
+.aps-container {
+	padding: var(--u4) var(--u8);
+	background-color: var(--color-bg-alt);
+	border-radius: 0;
+	/* square */
+	border: 1px solid var(--color-border);
+	color: var(--color-text);
+}
+
+/* Track */
+.aps-track {
+	display: flex;
+	align-items: stretch;
+	gap: var(--u4);
+}
+
+/* Stage cards – table aesthetic: square, flat, no gradient */
+.aps-stage {
+	flex: 0 0 12rem;
+	padding: var(--u4) var(--u4);
+	border-radius: 0;
+	/* square */
+	border: 1px solid var(--color-border);
+	background-color: var(--color-bg);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+/* Headers */
+.aps-stage-header {
+	display: flex;
+	align-items: center;
+	gap: var(--u2);
+	margin-bottom: var(--u2);
+}
+
+.aps-stage-label {
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--color-text);
+}
+
+.aps-stage-subtitle {
+	font-size: 0.75rem;
+	color: var(--color-text-muted);
+}
+
+/* Stage variants — flattened to match table tags */
+.aps-stage--muted {
+	background-color: #f9fafb;
+}
+
+.aps-stage--primary {
+	background-color: #f3e8ff;
+	color: #7c3aed;
+	border-color: rgba(124, 58, 237, 0.3);
+}
+
+.aps-stage--success {
+	background-color: #dcfce7;
+	color: #047857;
+	border-color: rgba(22, 163, 74, 0.3);
+}
+
+/* REMOVE pulsing dot entirely */
+.aps-pulse-dot {
+	display: none;
+}
+
+/* Connectors — keep subtle animation to imply direction */
+.aps-connector {
+	flex: 1;
+	display: flex;
+	align-items: center;
+}
+
+.aps-connector-line {
+	position: relative;
+	width: 100%;
+	height: 3px;
+	border-radius: 0;
+	/* square */
+	background: #d1d5db;
+	/* same light gray used in table borders */
+	overflow: hidden;
+}
+
+.aps-connector-glow {
+	position: absolute;
+	width: 100%;
+	/* was 35% */
+	height: 100%;
+	left: -100%;
+	/* was -40% */
+	top: 0;
+	background: linear-gradient(to right,
+			transparent,
+			rgba(124, 58, 237, 0.3),
+			rgba(22, 163, 74, 0.4),
+			transparent);
+	animation: aps-sweep 2.2s linear infinite;
+}
+
+@keyframes aps-sweep {
+	0% {
+		transform: translateX(0);
+	}
+
+	100% {
+		transform: translateX(200%);
+		/* was 260% but relative to 35% width */
+	}
+}
+
+@media (max-width: 768px) {
+	.aps-container {
+		padding: var(--u4);
+	}
+
+	.aps-track {
+		flex-direction: column;
+	}
+
+	.aps-connector {
+		display: none;
+	}
+}

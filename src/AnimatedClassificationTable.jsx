@@ -1,30 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import rawData from "./classifications.json";
 import "./AnimatedClassificationTable.css";
 
-type Status = "Completed" | "Classifying" | "Checking";
-
-type ClassificationFromJson = {
-	description: string;
-	hts_code: string;
-	cross_rulings: unknown[];
-	date: string | null;
-	status: "Completed" | "Classifying" | "Pending" | "Checking"; // JSON can still have Pending
-	documents: unknown[];
-};
-
-type Classification = {
-	id: number;
-	description: string;
-	hts_code: string;
-	status: Status;
-	date: Date;
-};
-
-const initialData: Classification[] = (rawData as ClassificationFromJson[]).map(
+const initialData = rawData.map(
 	(item, index) => {
 		// Normalize Pending → Classifying so we never show "Needs input"
-		const normalizedStatus: Status =
+		const normalizedStatus =
 			item.status === "Pending" ? "Classifying" : item.status;
 
 		console.log(item.description)
@@ -39,14 +20,14 @@ const initialData: Classification[] = (rawData as ClassificationFromJson[]).map(
 	}
 );
 
-function getNextStatus(current: Status): Status {
+function getNextStatus(current) {
 	if (current === "Completed") return current;
 	if (current === "Checking") return "Classifying";
 	return "Completed"; // Classifying → Completed
 }
 
 export default function AnimatedClassificationsTable() {
-	const [data, setData] = useState<Classification[]>(initialData);
+	const [data, setData] = useState(initialData);
 
 	// Status animation effect
 	useEffect(() => {
@@ -66,7 +47,7 @@ export default function AnimatedClassificationsTable() {
 		return () => clearInterval(interval);
 	}, []);
 
-	const renderStatusTag = (status: Status) => {
+	const renderStatusTag = (status) => {
 		if (status === "Completed") {
 			return <span className="tag tag--classified">Classified</span>;
 		}
